@@ -59,3 +59,16 @@ test("unknown URLs use a real 404 response instead of the homepage", () => {
   assert.ok(server.includes('res.status(404).sendFile(path.join(__dirname, "public", "404.html"))'));
   assert.ok(!server.includes('res.sendFile(path.join(__dirname, "public", "index.html"))'));
 });
+
+
+test("Explore composer is compact and responsive breakpoints cover tablets and phones", () => {
+  const explore = read("public/explore.html");
+  const styles = read("public/styles.css");
+  assert.ok(explore.includes('rows="2" maxlength="5000"'), "Explore composer should start compact");
+  assert.ok(explore.includes("Write freely. Keep it kind. Up to 500 words."));
+  assert.match(styles, /@media\s*\(max-width:\s*1000px\)/, "tablet layout breakpoint missing");
+  assert.match(styles, /@media\s*\(max-width:\s*760px\)/, "mobile layout breakpoint missing");
+  assert.match(styles, /@media\s*\(max-width:\s*480px\)/, "small-phone layout breakpoint missing");
+  assert.match(styles, /overflow-x:hidden/, "horizontal overflow guard missing");
+  assert.match(styles, /#explorePostForm textarea\{height:68px/, "compact mobile composer missing");
+});
