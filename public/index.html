@@ -7,13 +7,13 @@
   <title>Argora — A better place for big ideas.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/favicon.svg"><link rel="manifest" href="/site.webmanifest"><link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <div class="announcement"><span class="announcement-star">✳</span> A little less scrolling. A lot more thinking. <a href="#about">Meet Argora <span>↗</span></a></div>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Argora home"><span class="brand-symbol">a<span>.</span></span><span>argora</span></a>
-    <nav aria-label="Main navigation"><a href="/explore">Explore posts</a><a href="#how">How it works</a><a href="#about">Our principles</a></nav>
+    <a class="brand" href="/" aria-label="Argora home"><img class="brand-logo" src="/argora-logo.svg" alt="Argora" width="190" height="48"></a>
+    <nav aria-label="Main navigation"><a href="/explore"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#compass"></use></svg>Explore posts</a><a href="#how">How it works</a><a href="#about">Our principles</a></nav>
     <a class="nav-cta" href="#compose">Share anything <span>↗</span></a>
   </header>
   <main>
@@ -51,7 +51,7 @@
         <aside class="side-panel">
           <div class="side-card prompt-card"><div class="side-card-top"><span class="side-kicker">A QUESTION FOR YOU</span><span class="sparkle">✳</span></div><div class="prompt-quote">“</div><h3>What is something everyone accepts that you quietly question?</h3><p>Or skip the prompt. Anything goes.</p><button id="usePrompt" class="outline-btn">I have a thought <span>↗</span></button></div>
           <div class="side-card principles"><div class="side-kicker">OUR HOUSE RULES</div><div class="principle"><span>01</span><div><b>Ideas, not identities.</b><small>Let the argument stand on its own.</small></div></div><div class="principle"><span>02</span><div><b>Curiosity over certainty.</b><small>Be open to changing your mind.</small></div></div><div class="principle"><span>03</span><div><b>Respect is non-negotiable.</b><small>Challenge the point, never the person.</small></div></div><a class="guideline-link" href="/guidelines">Read community guidelines <span>↗</span></a></div>
-          <div class="privacy-card"><span class="privacy-symbol">⌑</span><div><b>Your name isn't the headline.</b><p>No account is needed to post. Posts are public, so don't include personal or identifying information. <a href="/privacy">Read our privacy note.</a></p></div></div>
+          <div class="privacy-card"><span class="privacy-symbol"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#shield-check"></use></svg></span><div><b>Your name isn't the headline.</b><p>No account is needed to post. Posts are public, so don't include personal or identifying information. <a href="/privacy">Read our privacy note.</a></p></div></div>
         </aside>
       </div>
     </section>
@@ -62,7 +62,7 @@
       <form id="postForm" class="compose-card">
         <div class="form-heading"><div><span class="form-step">YOUR CONTRIBUTION</span><h3>Just let it out.</h3></div><span class="form-star">✳</span></div>
         <label for="postBody">Whatever’s on your mind <span>JUST WRITE</span></label><textarea id="postBody" rows="8" maxlength="5000" placeholder="An embarrassing moment. A random thought. Something you wish you could say out loud. A story, a question, a tiny win... anything. Just let it out." required></textarea>
-        <div class="compose-bottom"><span id="wordCount">0 / 500 words</span><button class="primary-btn" type="submit">Publish to Argora <span>↗</span></button></div>
+        <div class="compose-bottom"><span id="wordCount">0 / 500 words</span><button class="primary-btn" type="submit"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/icons.svg#send"></use></svg>Publish to Argora</button></div>
         <input class="hp-field" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="form-message" id="formMessage" role="status"></p>
         <div class="form-footer"><span>By posting, you agree to our <a href="/terms">Terms</a> and <a href="/guidelines">Guidelines</a>.</span><span class="form-lock">⌑ Your post is public</span></div>
       </form>
@@ -70,6 +70,6 @@
 
     <section class="manifesto" id="about"><div class="manifesto-orbit"></div><div class="eyebrow"><span class="eyebrow-line"></span> A SMALL IDEA WITH A BIG PURPOSE</div><h2>The world doesn't need<br>more <em>echo chambers.</em></h2><p>It needs places where a thoughtful disagreement is welcome, where you can be curious without performing, and where an idea gets a fair hearing without a face, a following, or a status symbol attached.</p><div class="manifesto-signoff"><span class="signoff-mark">a.</span><span>Less performance.<br><b>More perspective.</b></span></div></section>
   </main>
-  <footer><a class="brand footer-brand" href="/"><span class="brand-symbol">a<span>.</span></span><span>argora</span></a><span class="footer-motto">A better place for big ideas.</span><div class="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/guidelines">Guidelines</a></div><span class="footer-end">MADE FOR THE CURIOUS <b>✳</b></span></footer>
+  <footer><a class="brand footer-brand" href="/"><img class="brand-logo" src="/argora-logo.svg" alt="Argora" width="190" height="48"></a><span class="footer-motto">A better place for big ideas.</span><div class="footer-links"><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/guidelines">Guidelines</a></div><span class="footer-end">MADE FOR THE CURIOUS <b>✳</b></span></footer>
   <script src="/app.js" defer></script>
 </body></html>

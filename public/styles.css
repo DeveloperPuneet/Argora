@@ -14,3 +14,14 @@
 .explore-empty{padding:45px;text-align:center;border:1px dashed #d8d4c8;border-radius:7px;color:#77786f;background:#fffdf8}
 .explore-back{display:inline-block;margin-bottom:22px;color:var(--orange);font-size:11px;font-weight:700}
 @media(max-width:700px){.explore-page{padding:55px 6% 75px}.explore-tools{align-items:stretch;flex-direction:column}.explore-page .post-card{padding:20px}}
+
+/* Argora identity and interface icon system */
+.brand-logo{display:block;width:142px;height:40px;object-fit:contain;object-position:left center}
+.footer-brand .brand-logo{width:124px;height:34px}
+.ui-icon{width:15px;height:15px;display:inline-block;vertical-align:-3px;flex:0 0 auto}
+nav .ui-icon{margin-right:6px;color:var(--orange)}
+.privacy-symbol .ui-icon{width:17px;height:17px}
+.vote-btn,.report-btn{display:inline-flex;align-items:center;gap:6px}
+.vote-btn .ui-icon,.report-btn .ui-icon{width:13px;height:13px}
+.brand:focus-visible,.nav-cta:focus-visible,.primary-btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #f05c3680;outline-offset:3px}
+@media(max-width:700px){.brand-logo{width:128px;height:36px}.footer-brand .brand-logo{width:116px}}
