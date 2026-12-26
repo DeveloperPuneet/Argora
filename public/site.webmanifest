@@ -1,7 +1,7 @@
 {
   "name": "Argora",
   "short_name": "Argora",
-  "description": "A place to share what's on your mind.",
+  "description": "Share anonymous thoughts, stories and questions. Explore perspectives and join respectful public discussions.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#f7f5ef",

@@ -9,7 +9,7 @@ Argora is a lightweight anonymous discussion platform. Visitors can publish text
 
 ## Features
 
-- Anonymous posting with optional headline and topic
+- Free-form anonymous text posting without required titles or categories
 - Server-enforced 500-word post limit
 - Randomized public feed
 - Agree / disagree voting
@@ -81,3 +81,12 @@ The app exits at startup if `MONGODB_URI` is missing. Keep secrets in Render's e
 ## License
 
 GPL-3.0. See [LICENSE](LICENSE).
+
+
+## Search engine visibility
+
+- Public pages use canonical URLs, page-specific titles and descriptions, social metadata, and structured site information.
+- `/robots.txt` describes crawler access and points to `/sitemap.xml`; the sitemap lists the public pages intended for indexing.
+- The moderation console and API responses send `X-Robots-Tag: noindex` and are excluded from the sitemap.
+- User-submitted posts are not individually listed in the sitemap. They are public and may be visible to visitors, but they are not guaranteed to be indexed. Individual post indexing should wait for a moderation and removal workflow that is safe for user-generated content.
+- After deployment, verify the domain in Google Search Console and submit `https://argora.onrender.com/sitemap.xml`. Indexing and rankings are controlled by search engines and are never guaranteed.
