@@ -1,7 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Disallow: /admin
-Disallow: /admin.html
 
 Sitemap: https://argora.onrender.com/sitemap.xml
