@@ -2,6 +2,9 @@
 
 **Anonymous debates. No profiles, no followers. Just ideas and arguments.**
 
+- **Live website:** https://argora.onrender.com
+- **GitHub repository:** https://github.com/DeveloperPuneet/Argora
+
 Argora is a lightweight anonymous discussion platform. Visitors can publish text posts without accounts, browse a randomized feed, vote on ideas, and report content.
 
 ## Features
@@ -72,7 +75,7 @@ The app exits at startup if `MONGODB_URI` is missing. Keep secrets in Render's e
 - Anonymous does not mean untraceable. Hosting providers and network infrastructure may process connection metadata.
 - The current protections are a basic starting point, not a guarantee against coordinated abuse. Consider adding a CAPTCHA provider, stronger per-device abuse controls, moderation queue workflows, backups, and monitoring before a large public launch.
 - The legal pages are starter templates, not legal advice. Add a real operator contact and have the notices reviewed for the laws that apply to your service.
-- Voting is intentionally lightweight and is not protected against repeat voting from different requests/devices yet.
+- Each post accepts one vote per anonymous browser cookie. Clearing cookies or switching browsers/devices can create a new voter identity; this is a lightweight anti-duplication measure, not identity verification.
 - Set up MongoDB backups and restrict database network access before production use.
 
 ## License
