@@ -14,6 +14,7 @@ test("public pages have unique titles, descriptions, canonicals and one main hea
     ["public/terms.html", "https://argora.onrender.com/terms"],
     ["public/guidelines.html", "https://argora.onrender.com/guidelines"]
   ];
+  const titles = new Set();
   for (const [file, canonical] of pages) {
     const html = read(file);
     assert.match(html, /<title>[^<]+<\/title>/, file + " needs a title");
