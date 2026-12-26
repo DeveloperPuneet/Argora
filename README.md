@@ -9,7 +9,7 @@ Argora is a lightweight anonymous discussion platform. Visitors can publish text
 
 ## Features
 
-- Anonymous posting with optional headline and topic
+- Free-form anonymous text posting without required titles or categories
 - Server-enforced 500-word post limit
 - Randomized public feed
 - Agree / disagree voting
