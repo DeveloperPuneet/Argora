@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101014">
+  <meta name="description" content="Argora — anonymous debates. No profiles, no followers. Just ideas and arguments.">
+  <title>Argora — Ideas deserve the spotlight.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">A</span> argora<span class="brand-dot">.</span></a><nav><a href="#feed">Explore</a><a href="#about">About</a></nav><a class="nav-cta" href="#compose">Start a debate <span>↗</span></a></header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> THE PUBLIC SQUARE, REIMAGINED</div><h1>Ideas deserve<br>the <em>spotlight.</em></h1><p class="hero-sub">No profiles. No followers. No popularity contest.<br>Just your thoughts, out in the open.</p><div class="hero-actions"><a class="primary-btn" href="#compose">Put an idea out there <span>↗</span></a><a class="text-link" href="#feed">See what people think ↓</a></div><div class="hero-note"><span class="avatar-stack"><i>✳</i><i>◈</i><i>✦</i></span> A little less noise. A lot more thought.</div></div>
+      <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-core"><span>ARG</span><b>↗</b></div><div class="floating-note note-a"><span class="note-icon">✳</span><div><small>THE QUESTION</small><strong>What if we listened first?</strong></div></div><div class="floating-note note-b"><span class="note-icon purple">◈</span><div><small>THE COUNTERPOINT</small><strong>Challenge the obvious.</strong></div></div><div class="art-caption">AN OPEN SPACE FOR<br>UNFILTERED THINKING</div></div>
+    </section>
+    <section class="ticker"><span>THINK FREELY</span><b>✳</b><span>DISAGREE RESPECTFULLY</span><b>✳</b><span>STAY CURIOUS</span><b>✳</b><span>IDEAS OVER IDENTITIES</span><b>✳</b></section>
+    <section class="workspace" id="feed">
+      <div class="section-head"><div><div class="eyebrow">THE CONVERSATION</div><h2>Out in the open<span class="brand-dot">.</span></h2><p>Every voice gets a blank name tag. Every idea gets a fair shot.</p></div><button class="refresh-btn" id="refresh">↻ <span>Shuffle feed</span></button></div>
+      <div class="feed-layout"><div class="feed-list" id="feedList"><div class="loading-card">Gathering perspectives<span class="loading-dots">...</span></div></div><aside class="side-panel"><div class="side-card prompt-card"><div class="eyebrow">A THOUGHT TO START WITH</div><div class="prompt-mark">“</div><h3>What belief have you changed your mind about?</h3><p>Good conversations begin with a little curiosity.</p><button id="usePrompt" class="outline-btn">I have a thought ↗</button></div><div class="side-card principles"><div class="eyebrow">THE ARGORA WAY</div><div class="principle"><span>01</span><div><b>Ideas, not identities.</b><small>Your post stands on its own.</small></div></div><div class="principle"><span>02</span><div><b>Disagree with respect.</b><small>Challenge the thought, not the person.</small></div></div><div class="principle"><span>03</span><div><b>Keep it thoughtful.</b><small>500 words. Make them count.</small></div></div></div></aside></div>
+    </section>
+    <section class="compose-section" id="compose"><div class="compose-intro"><div class="eyebrow">YOUR TURN</div><h2>Put it into<br><em>the world.</em></h2><p>No account needed. No profile to build. Just say something worth thinking about.</p><div class="privacy-note">✳ &nbsp;Anonymous by design · Up to 500 words</div></div>
+      <form id="postForm" class="compose-card"><label for="postTitle">Give your thought a headline <span>OPTIONAL</span></label><input id="postTitle" maxlength="100" placeholder="A question, a claim, a curious thought..."><label for="postTopic">Choose a topic</label><select id="postTopic"><option>Open debate</option><option>Technology</option><option>Society</option><option>Education</option><option>Culture</option><option>Science</option><option>Philosophy</option><option>Everyday life</option></select><label for="postBody">Make your point <span>REQUIRED</span></label><textarea id="postBody" rows="7" maxlength="5000" placeholder="Start with what you think. Add why. Leave room for someone to challenge it..." required></textarea><div class="compose-bottom"><span id="wordCount">0 / 500 words</span><button class="primary-btn" type="submit">Publish anonymously ↗</button></div><input class="hp-field" type="text" id="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="form-message" id="formMessage" role="status"></p><small class="form-legal">By posting, you agree to our <a href="/terms">Terms</a> and <a href="/guidelines">Community Guidelines</a>.</small></form>
+    </section>
+    <section class="manifesto" id="about"><div class="eyebrow">WHY ARGORA EXISTS</div><h2>The internet has enough<br><em>noise. Let's make room for thought.</em></h2><p>Argora is a public square without the profile picture, follower count, or blue tick. A place where the strength of an idea matters more than the identity behind it.</p><div class="manifesto-stats"><div><b>01</b><span>No accounts</span></div><div><b>500</b><span>Words per post</span></div><div><b>∞</b><span>Ways to think</span></div></div></section>
+  </main>
+  <footer><a class="brand" href="/"><span class="brand-mark">A</span> argora<span class="brand-dot">.</span></a><span>Built for ideas, not egos.</span><div><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/guidelines">Guidelines</a></div></footer>
+  <script src="/app.js" defer></script>
+</body></html>
