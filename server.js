@@ -61,7 +61,7 @@ app.get("/api/posts", async (req, res) => {
     const posts = await Post.aggregate([
       { $match: { status: "published" } },
       { $sample: { size: limit } },
-      { $project: { title: 1, body: 1, topic: 1, votes: 1, createdAt: 1 } }
+      { $project: { body: 1, votes: 1, createdAt: 1 } }
     ]);
     res.json({ posts });
   } catch (err) { console.error(err); res.status(503).json({ error: "The feed is temporarily unavailable." }); }
@@ -71,14 +71,14 @@ app.post("/api/posts", postLimiter, async (req, res) => {
   try {
     // Honeypot field should remain empty; real users never see it.
     if (cleanText(req.body.website)) return res.status(400).json({ error: "Unable to submit this post." });
-    const title = cleanText(req.body.title).slice(0, 100);
+    const title = "";
     const body = cleanText(req.body.body);
-    const topic = cleanText(req.body.topic).slice(0, 40) || "Open debate";
+    const topic = "Just sharing";
     const words = wordCount(body);
     if (body.length < 10 || words > 500) return res.status(400).json({ error: "Your post must be at least 10 characters and no more than 500 words." });
     if (/(https?:\/\/\S+\s*){4,}/i.test(body)) return res.status(400).json({ error: "Please remove excessive links." });
     const post = await Post.create({ title, body, topic });
-    res.status(201).json({ post: { _id: post._id, title: post.title, body: post.body, topic: post.topic, votes: post.votes, createdAt: post.createdAt } });
+    res.status(201).json({ post: { _id: post._id, body: post.body, votes: post.votes, createdAt: post.createdAt } });
   } catch (err) { console.error(err); res.status(503).json({ error: "Could not publish right now. Please try again." }); }
 });
 
@@ -117,6 +117,7 @@ app.patch("/api/admin/posts/:id", requireAdmin, async (req, res) => {
   } catch { res.status(400).json({ error: "Invalid post." }); }
 });
 
+app.get("/explore", (_req, res) => res.sendFile(path.join(__dirname, "public", "explore.html")));
 app.get("/privacy", (_req, res) => res.sendFile(path.join(__dirname, "public", "privacy.html")));
 app.get("/terms", (_req, res) => res.sendFile(path.join(__dirname, "public", "terms.html")));
 app.get("/guidelines", (_req, res) => res.sendFile(path.join(__dirname, "public", "guidelines.html")));
