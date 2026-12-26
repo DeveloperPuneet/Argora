@@ -53,3 +53,5 @@ nav .ui-icon{margin-right:6px;color:var(--orange)}
 .section-head h1{font:800 clamp(39px,4.3vw,55px)/1.05 var(--display);letter-spacing:-3px;margin:17px 0 11px}
 .section-head h1 em{font-family:var(--serif);font-weight:600;color:var(--orange);letter-spacing:-2px}
 @media(max-width:700px){.section-head h1{font-size:45px}}
+
+.vote-btn:disabled{opacity:.58;cursor:not-allowed}.vote-status{align-self:center;font-size:9px;color:#85847a;margin-left:4px}
