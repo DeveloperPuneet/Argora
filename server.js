@@ -14,6 +14,13 @@ app.disable("x-powered-by");
 app.set("trust proxy", 1);
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "12kb" }));
+// Keep machine endpoints and the moderation console out of search indexes.
+app.use((req, res, next) => {
+  if (req.path.startsWith("/api/") || /^\\/admin(?:\\.html)?\\/?$/.test(req.path)) {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
+  }
+  next();
+});
 app.use(express.static(path.join(__dirname, "public"), { extensions: ["html"] }));
 
 const postLimiter = rateLimit({ windowMs: 15 * 60 * 1000, limit: 5, standardHeaders: "draft-7", legacyHeaders: false, message: { error: "Too many posts. Please try again later." } });
@@ -167,7 +174,7 @@ app.get("/privacy", (_req, res) => res.sendFile(path.join(__dirname, "public", "
 app.get("/terms", (_req, res) => res.sendFile(path.join(__dirname, "public", "terms.html")));
 app.get("/guidelines", (_req, res) => res.sendFile(path.join(__dirname, "public", "guidelines.html")));
 app.get("/admin", (_req, res) => res.sendFile(path.join(__dirname, "public", "admin.html")));
-app.get("*", (_req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
+app.use((_req, res) => res.status(404).sendFile(path.join(__dirname, "public", "404.html")));
 
 async function start() {
   if (!process.env.MONGODB_URI) {
