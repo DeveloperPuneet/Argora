@@ -7,7 +7,7 @@ const words = value => value.trim() ? value.trim().split(/\s+/).length : 0;
 function escapeHTML(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
 function timeAgo(date) { const mins=Math.max(0,Math.floor((Date.now()-new Date(date))/60000)); if(mins<1)return "just now"; if(mins<60)return mins+"m ago"; if(mins<1440)return Math.floor(mins/60)+"h ago"; return Math.floor(mins/1440)+"d ago"; }
 function renderPosts(posts) {
-  if (!posts.length) { feedList.innerHTML='<div class="loading-card">No debates yet. Be the first to put an idea out there.</div>'; return; }
+  if (!posts.length) { feedList.innerHTML='<div class="loading-card">Nothing here just yet. Be the first to share something.</div>'; return; }
   feedList.innerHTML = posts.map(p => `<article class="post-card" data-id="${escapeHTML(p._id)}"><div class="post-meta"><span class="anon-dot">✳</span><span>Someone, somewhere · ${timeAgo(p.createdAt)}</span></div><div class="post-body">${escapeHTML(p.body)}</div><div class="post-actions"><button class="vote-btn" data-choice="agree">↗ Agree <span>${p.votes?.agree || 0}</span></button><button class="vote-btn" data-choice="disagree">↘ Disagree <span>${p.votes?.disagree || 0}</span></button><button class="report-btn">Report</button></div></article>`).join("");
 }
 async function loadFeed() {
@@ -34,5 +34,5 @@ feedList.addEventListener("click",async e=>{
   if(e.target.closest(".report-btn")){const reason=prompt("Why are you reporting this post? (e.g. harassment, spam, harmful content)");if(reason===null)return;try{const r=await fetch("/api/posts/"+id+"/report",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reason})});const d=await r.json();if(!r.ok)throw new Error(d.error);alert(d.message);}catch(err){alert(err.message);}}
 });
 
-document.getElementById("usePrompt").addEventListener("click",()=>{document.getElementById("compose").scrollIntoView({behavior:"smooth"});bodyInput.focus();});
+document.getElementById("usePrompt").addEventListener("click",()=>{bodyInput.value="";document.getElementById("compose").scrollIntoView({behavior:"smooth"});bodyInput.focus();});
 loadFeed();
