@@ -3,7 +3,8 @@ const form = document.getElementById("postForm");
 const bodyInput = document.getElementById("postBody");
 const countLabel = document.getElementById("wordCount");
 const message = document.getElementById("formMessage");
-const words = value => value.trim() ? value.trim().split(/\s+/).length : 0;\nlet feedPosts = [];
+const words = value => value.trim() ? value.trim().split(/\s+/).length : 0;
+let feedPosts = [];
 function escapeHTML(value) { return String(value ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c])); }
 function timeAgo(date) { const mins=Math.max(0,Math.floor((Date.now()-new Date(date))/60000)); if(mins<1)return "just now"; if(mins<60)return mins+"m ago"; if(mins<1440)return Math.floor(mins/60)+"h ago"; return Math.floor(mins/1440)+"d ago"; }
 function renderPosts(posts) {
