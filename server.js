@@ -10,6 +10,8 @@ const PORT = process.env.PORT || 3000;
 const isProd = process.env.NODE_ENV === "production";
 
 app.disable("x-powered-by");
+// Render forwards the original client address through one trusted proxy hop.
+app.set("trust proxy", 1);
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "12kb" }));
 app.use(express.static(path.join(__dirname, "public"), { extensions: ["html"] }));
@@ -38,6 +40,26 @@ const reportSchema = new mongoose.Schema({
 });
 const Report = mongoose.model("Report", reportSchema);
 
+const voteSchema = new mongoose.Schema({
+  post: { type: mongoose.Schema.Types.ObjectId, ref: "Post", required: true },
+  voterId: { type: String, required: true },
+  choice: { type: String, enum: ["agree", "disagree"], required: true },
+  createdAt: { type: Date, default: Date.now }
+});
+voteSchema.index({ post: 1, voterId: 1 }, { unique: true });
+const Vote = mongoose.model("Vote", voteSchema);
+
+function getVoterId(req, res) {
+  const cookie = (req.headers.cookie || "").split(";").map(part => part.trim()).find(part => part.startsWith("argora_voter="));
+  const existing = cookie ? cookie.slice("argora_voter=".length) : "";
+  if (/^[a-f0-9]{64}$/.test(existing)) return existing;
+  const voterId = require("crypto").randomBytes(32).toString("hex");
+  res.cookie("argora_voter", voterId, {
+    httpOnly: true, secure: isProd, sameSite: "lax", path: "/", maxAge: 365 * 24 * 60 * 60 * 1000
+  });
+  return voterId;
+}
+
 function wordCount(value) {
   return value.trim().split(/\s+/).filter(Boolean).length;
 }
@@ -63,7 +85,10 @@ app.get("/api/posts", async (req, res) => {
       { $sample: { size: limit } },
       { $project: { body: 1, votes: 1, createdAt: 1 } }
     ]);
-    res.json({ posts });
+    const voterId = getVoterId(req, res);
+    const existingVotes = await Vote.find({ voterId, post: { $in: posts.map(post => post._id) } }).select("post choice").lean();
+    const voteByPost = new Map(existingVotes.map(vote => [String(vote.post), vote.choice]));
+    res.json({ posts: posts.map(post => ({ ...post, myVote: voteByPost.get(String(post._id)) || null })) });
   } catch (err) { console.error(err); res.status(503).json({ error: "The feed is temporarily unavailable." }); }
 });
 
@@ -86,10 +111,30 @@ app.post("/api/posts/:id/vote", async (req, res) => {
   const choice = req.body.choice;
   if (!["agree", "disagree"].includes(choice)) return res.status(400).json({ error: "Choose agree or disagree." });
   try {
-    const post = await Post.findOneAndUpdate({ _id: req.params.id, status: "published" }, { $inc: { ["votes." + choice]: 1 } }, { new: true, projection: { votes: 1 } });
+    const voterId = getVoterId(req, res);
+    const post = await Post.findOne({ _id: req.params.id, status: "published" }).select("votes");
     if (!post) return res.status(404).json({ error: "Post not found." });
-    res.json({ votes: post.votes });
-  } catch { res.status(400).json({ error: "Invalid post." }); }
+    try {
+      await Vote.create({ post: post._id, voterId, choice });
+    } catch (err) {
+      if (err.code === 11000) {
+        const previous = await Vote.findOne({ post: post._id, voterId }).select("choice");
+        const latest = await Post.findById(post._id).select("votes");
+        return res.status(409).json({ error: "You have already voted on this post.", votes: latest.votes, myVote: previous?.choice || null });
+      }
+      throw err;
+    }
+    const updated = await Post.findOneAndUpdate({ _id: post._id, status: "published" }, { $inc: { ["votes." + choice]: 1 } }, { new: true, projection: { votes: 1 } });
+    if (!updated) {
+      await Vote.deleteOne({ post: post._id, voterId });
+      return res.status(404).json({ error: "Post not found." });
+    }
+    res.json({ votes: updated.votes, myVote: choice });
+  } catch (err) {
+    if (err.name === "CastError") return res.status(400).json({ error: "Invalid post." });
+    console.error(err);
+    res.status(503).json({ error: "Could not record your vote. Please try again." });
+  }
 });
 
 app.post("/api/posts/:id/report", reportLimiter, async (req, res) => {
