@@ -34,5 +34,5 @@ feedList.addEventListener("click",async e=>{
   if(e.target.closest(".report-btn")){const reason=prompt("Why are you reporting this post? (e.g. harassment, spam, harmful content)");if(reason===null)return;try{const r=await fetch("/api/posts/"+id+"/report",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({reason})});const d=await r.json();if(!r.ok)throw new Error(d.error);alert(d.message);}catch(err){alert(err.message);}}
 });
 document.getElementById("refresh").addEventListener("click",loadFeed);
-document.getElementById("usePrompt").addEventListener("click",()=>{document.getElementById("postTitle").value="What belief have you changed your mind about?";document.getElementById("compose").scrollIntoView({behavior:"smooth"});bodyInput.focus();});
+document.getElementById("usePrompt").addEventListener("click",()=>{document.getElementById("postTitle").value="What is something everyone accepts that you quietly question?";document.getElementById("compose").scrollIntoView({behavior:"smooth"});bodyInput.focus();});
 loadFeed();
