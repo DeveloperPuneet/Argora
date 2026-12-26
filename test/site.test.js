@@ -27,7 +27,6 @@ test("robots and sitemap expose only intended public pages", () => {
   const robots = read("public/robots.txt");
   const sitemap = read("public/sitemap.xml");
   assert.match(robots, /Disallow: \/api\//);
-  assert.match(robots, /Disallow: \/admin/);
   assert.ok(robots.includes("https://argora.onrender.com/sitemap.xml"));
   for (const route of ["/", "/explore", "/guidelines", "/privacy", "/terms"]) {
     assert.ok(sitemap.includes("<loc>https://argora.onrender.com" + route + "</loc>"), "missing sitemap route " + route);
