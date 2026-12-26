@@ -16,7 +16,7 @@ app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.json({ limit: "12kb" }));
 // Keep machine endpoints and the moderation console out of search indexes.
 app.use((req, res, next) => {
-  if (req.path.startsWith("/api/") || /^\\/admin(?:\\.html)?\\/?$/.test(req.path)) {
+  if (req.path.startsWith("/api/") || req.path === "/admin" || req.path === "/admin.html") {
     res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive");
   }
   next();
