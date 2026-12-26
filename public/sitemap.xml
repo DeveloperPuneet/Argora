@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://argora.onrender.com/</loc><lastmod>2026-12-26</lastmod><!-- changefreq removed -->weekly<!-- priority removed -->1.0</url>
-  <url><loc>https://argora.onrender.com/explore</loc><lastmod>2026-12-26</lastmod><!-- changefreq removed -->daily<!-- priority removed -->0.9</url>
-  <url><loc>https://argora.onrender.com/guidelines</loc><lastmod>2026-12-26</lastmod><!-- changefreq removed -->monthly<!-- priority removed -->0.6</url>
-  <url><loc>https://argora.onrender.com/privacy</loc><lastmod>2026-12-26</lastmod><!-- changefreq removed -->yearly<!-- priority removed -->0.4</url>
-  <url><loc>https://argora.onrender.com/terms</loc><lastmod>2026-12-26</lastmod><!-- changefreq removed -->yearly<!-- priority removed -->0.4</url>
+  <url><loc>https://argora.onrender.com/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://argora.onrender.com/explore</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://argora.onrender.com/guidelines</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://argora.onrender.com/privacy</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://argora.onrender.com/terms</loc><lastmod>2026-12-26</lastmod></url>
 </urlset>
